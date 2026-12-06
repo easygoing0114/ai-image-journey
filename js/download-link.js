@@ -46,8 +46,8 @@
     // リンク文字列の先頭に "Download " を追加(重複して付けない)
     // ※ ファイル名の取得より後に実行する
     var label = a.textContent.trim();
-    if (label.indexOf('⬇ Download ') !== 0) {
-      a.textContent = '⬇ Download ' + label;
+    if (label.indexOf('Download ⬇ ') !== 0) {
+      a.textContent = 'Download ⬇ ' + label;
     }
 
     a.setAttribute('download', filename); // 同一オリジンならこれだけで有効
