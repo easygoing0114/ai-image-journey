@@ -38,6 +38,7 @@ class LinkPreviewGenerator {
         'huggingface.co/easygoing0114/MOSS-Image-SFT_clear': 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPkk2POJb7d6vpjMnxpiK5ML22z5iSdkwwPIW1Q-r17vGlVzVMm7iRUDSEHzaemt9SCQam7G2pvkFrcQGFTiNzUe9u67lc5RguP7I9xVU9Kbmw6a5scavjcwpN5zK19Jg1tG9IwYnw1FvPS_Vw88QZdJyhyFleuTWXkBjuRLzEBWt_rQ/w400-e90-rw/MOSS-Image-SFT_clear_cover_image_photoreal.png',
         'huggingface.co/easygoing0114/HiDream-O1-Image_clear_v2': 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj5-fCRqCZXx7IMwVt6ChuTzwvPCozs6wIAIKV18_hMxpBt6daymmI2072dXHRvX7ai-fi84yptTamc7kLvZd95FtsppMuYAIHy5JOceaAFLzstbloNbjXXOVRf2MLw-h5q5bod4FXtawTdLtZDwNOow1cU7a0PeudRPD8tvHEzKTfBdQ/w400-e90-rw/HiDream-O1-Image_clear_v2_BF16_00001_.png',
         'huggingface.co/easygoing0114/HiDream-O1-Image_clear': 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLs9ueGvN5kumQuRuFvwSVFMa7v1dEUTRHz4h-7yzdHW8mrnQHqOc475uQYocMFEYeRqSy8gt5p5KexmdKhMu_PxrjacK_nI5AfbxhdUZmA5mDhdRCP1p-y2iLKTQ4MPm__2x3y53zoneAMXGiSBc7QRmTbiNJM_NZUMYeHO0CG5FmQg/w400-e90-rw/HiDream-O1-Image_clear_v1_original_00113_.png',
+        'huggingface.co/easygoing0114/MOSS-Image-8steps_clear': 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBAaPUqVtZojJd2vLaPv_ldPaZD74p9IOZwDN0DBnOcgbnrjTWxaeB-pwVyjL9hJQobZWCD_3KwCjTp0cQ87wdCkj79TOj3TMTxIQ5GkgqEyl9KvqQrZE9UGDe4sIik9sCiAvD2U8H_QBW8M93ubvJ24vftL0W0Zm2ZnWEeRte_sEfww/w400-e90-rw/BF16_Hires_00002_.png',
 
     };
     }
