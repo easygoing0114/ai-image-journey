@@ -15,6 +15,10 @@ if (document.querySelector('.table-responsive')) {
   Defer.js('https://ai-image-journey.pages.dev/js/table-responsive.js', 'table-responsive', 100);
 }
 
+if (document.querySelector('.download-link')) {
+  Defer.js('https://ai-image-journey.pages.dev/js/download-link.js', 'download-link', 100);
+}
+
 if (document.querySelector('#toc')) {
   Defer.css('https://ai-image-journey.pages.dev/css/page_toc.css', 'page_toc_css', 100);
   Defer.js('https://ai-image-journey.pages.dev/js/page_toc.js', 'page_toc_js', 100);
