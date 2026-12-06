@@ -5,13 +5,11 @@ class LinkPreviewGenerator {
     this.BLOGGER_IMAGE_DOMAIN = 'blogger.googleusercontent.com';
 
     this.CUSTOM_IMAGES = {
-        // GitHub
         'github.com/easygoing0114/ComfyUI-easygoing-nodes': 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2-Ke0XZtUMjfrpXvkpA9-ZXO-Qry7earNIk0FZL6ONGbG-pCXczX4iCGjLRv1TDkEDpoGpBbHQdORAeU7sF0nCoi2rhsGY6VWuwYgLPH2RpI7QTW1n7H2YCjRGRyONmj__31IqWCJZ92aZbXnhfDB41pbUv-RHzEABMtloc5hVbNU1Q/w400-e90-rw/easygoing_icon.png',
         'github.com/easygoing0114/ComfyUI-AutoMask': 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEify2s6Q9BMH8lAH_x8zTefRPFGfGUDO1bqBaziH4-RUc4y-lvPTm4okQ1AQEwSt6apP51nFJuWCJfXqKst8v5bJaAjN2bS6aTd5mAR1eTdkctZtRCVYr-tIzMwbIRQPaEWqE9oRxUEX_5bgHu_9hBtMOKZ211xnYLcqjjcQ802xe-BFg/w400-e90-rw/BiRefNet_DepthAnythingV3_Refine_black_bg_compare.png',
         'github.com/easygoing0114/ComfyUI-cliption-integrated': 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSSPTV49cZESo8VZ11cOGZNw7CvUcO604lIe6tkdkhncNxm2pMkZ3UMFkiQi2HcaIzTZnpirgfVmvuzu9S_bUXtxOPZU6MTQjzhmynZbupoN_vj72O86AeTCdNK6ja2NxZSFjgjBQMAPAiTt4prTxjKW09aQ5j_Xh2EzCBS7JkQSuauQ/w400-e90-rw/cliption_icon.png',
         'github.com/easygoing0114/ComfyUI-uit-hidream-o1': 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHx7vBSfBcmhHyGQkN-tkS9_sylxDpS4KIlziDc3Gx4cz1GSkgY8Ydaqzjiu210Vsk-UYkU86faPgurDwzHLngIqZO4DQ4DZiFyOJxZDUZkQx4xy9HZ6NusKLuoF0hlgs5QJSsFMpf3k_I3LkPiGaZHPvhxRxDZi4JUTdQrd0povX9Ow/w400-e90-rw/ComfyUI-uit-hidream-o1_banner_21_9_new_photoreal.png',
 
-        // Hugging Face models
         'huggingface.co/bluepen5805/blue_pencil-flux1': 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/ff1638f0-0295-45e8-b038-d7f376f26873/ComfyUI_00023_.jpeg',
         'huggingface.co/bluepen5805/anima_pencil-xl': 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/48499ad8-33bb-4a2c-aac8-af6c6edcc280/00494-20240625200426-223644773-30-5.jpeg',
         'huggingface.co/bluepen5805/blue_pencil-xl': 'https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/55619f31-4395-4e9b-a94d-208460a9f7d2/00494-20240623160056-880978405-30-5.jpeg',
@@ -209,6 +207,5 @@ class LinkPreviewGenerator {
     }
 }
 
-// 実行
 const generator = new LinkPreviewGenerator('https://get-blogcard-info-to-blogger.easygoing0114.workers.dev/');
 generator.replaceLinks();
