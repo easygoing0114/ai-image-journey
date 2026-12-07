@@ -43,7 +43,7 @@
     a.dataset.dlConverted = '1';
 
     var filename = getFilename(a);
-    // リンク文字列の先頭に "Download " を追加(重複して付けない)
+    // リンク文字列の先頭に "⬇ Download " を追加(重複して付けない)
     // ※ ファイル名の取得より後に実行する
     var label = a.textContent.trim();
     if (label.indexOf('⬇ Download ') !== 0) {
