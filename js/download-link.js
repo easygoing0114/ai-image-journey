@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var SELECTOR = '.download-link-container a.download-link';
+  var SELECTOR = 'a.download-link';
 
   // URL またはリンクテキストからファイル名を決める
   function getFilename(a) {
