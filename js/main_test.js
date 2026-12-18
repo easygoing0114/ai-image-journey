@@ -1,29 +1,5 @@
 /* main.js (依存: defer_390.js) */
 
-/* ---------- defer.js が読み込めなかった場合の最小フォールバック ---------- */
-
-if (typeof window.Defer !== 'function') {
-  const toAttrs = (v) => (typeof v === 'string' ? { id: v } : v || {});
-  const append = (tag, props) => document.head.appendChild(Object.assign(document.createElement(tag), props));
-  const fallback = (fn, delay) => setTimeout(fn, typeof delay === 'number' ? delay : 0);
-
-  fallback.css = (href, attrs, delay) =>
-    fallback(() => append('link', { ...toAttrs(attrs), href, rel: 'stylesheet' }), delay);
-  fallback.js = (src, attrs, delay) =>
-    fallback(() => append('script', { ...toAttrs(attrs), src }), delay);
-  fallback.dom = (selector = '[data-src]') => {
-    document.querySelectorAll(selector).forEach((el) => {
-      for (const { name, value } of [...el.attributes]) {
-        const m = /^data-(.+)/.exec(name);
-        if (m) el.setAttribute(m[1], value);
-      }
-    });
-  };
-  fallback.all = () => {};
-
-  window.Defer = fallback;
-}
-
 /* ---------- 外部 CSS / JS の遅延読み込み ---------- */
 
 if (document.querySelector('#post-pager, #HTML5')) {
@@ -35,12 +11,12 @@ if (document.querySelector('.blogcard-auto')) {
   Defer.js('https://ai-image-journey.pages.dev/js/blogcard-auto.js', 'blogcard-auto-js', 100);
 }
 
-if (document.querySelector('textarea')) {
-  Defer.css('https://ai-image-journey.pages.dev/css/textarea.css', 'textarea-css', 100);
-}
-
 if (document.querySelector('.table-responsive')) {
   Defer.js('https://ai-image-journey.pages.dev/js/table-responsive.js', 'table-responsive', 100);
+}
+
+if (document.querySelector('.download-link')) {
+  Defer.js('https://ai-image-journey.pages.dev/js/download-link.js', 'download-link', 100);
 }
 
 if (document.querySelector('#toc')) {
@@ -65,8 +41,8 @@ if (document.querySelector('.chartjs')) {
 }
 
 if (document.querySelector('.language-mermaid')) {
-  Defer.css('https://ai-image-journey.pages.dev/css/mermaid.css', 'mermaid-css', 350, null, true);
-  Defer.js('https://ai-image-journey.pages.dev/js/mermaid-run.js', 'mermaid-run', 350, null, true);
+  Defer.js('https://ai-image-journey.pages.dev/js/mermaid-run.js', 'mermaid-run-js', 350, null, true);
+  Defer.css('https://ai-image-journey.pages.dev/css/mermaid-v13.css', 'mermaid-v13-css', 700, null, true);
 }
 
 if (document.querySelector('.katex-block')) {
@@ -100,6 +76,8 @@ function debounce(func, wait) {
   const MY_DOMAIN = 'ai-image-journey.com';
   const TITLE_SEPARATOR = typeof titleSeparator !== 'undefined' ? titleSeparator : ' - ';
   const PAGE_LABEL = typeof pageTitle !== 'undefined' ? pageTitle : 'Page';
+  const AD_ANCHOR = typeof innerAdsDelimiter !== 'undefined' ? innerAdsDelimiter : 'p,br,div';
+  const AD_IGNORE = typeof ignoreAdsDelimiter !== 'undefined' ? ignoreAdsDelimiter : 'pre,ul,ol,table,blockquote';
 
   const THUMBNAIL_WIDTH = 200;
   const BACK_TO_TOP_THRESHOLD = 1000;
@@ -129,9 +107,8 @@ function debounce(func, wait) {
     return src;
   }
 
-  // loading="lazy" を少しずつ解除する
   function releaseLazyMedia(root = document) {
-    root.querySelectorAll('img[loading="lazy"], iframe[loading="lazy"]').forEach((el, i) => {
+    root.querySelectorAll('img[loading="lazy"]').forEach((el, i) => {
       Defer(() => el.removeAttribute('loading'), Math.floor(i / LAZY_BATCH) * LAZY_INTERVAL);
     });
   }
@@ -144,8 +121,7 @@ function debounce(func, wait) {
   }
 
   Defer(() => {
-    Defer.dom('img[data-src]', 100);
-    Defer.dom('iframe[data-src]', 300);
+    Defer.dom('img', 100);
   }, 350, true);
 
   Defer(() => releaseLazyMedia(), 100);
@@ -171,21 +147,12 @@ function debounce(func, wait) {
     [document.getElementById('header-menu-button'), document.getElementById('navbar-menu')],
   ];
 
-  function setDropdown(button, menu, open) {
-    menu?.classList.toggle('dropdown-visible', open);
-    button?.setAttribute('aria-expanded', String(open));
-  }
-
-  const closeDropdowns = () => dropdowns.forEach(([button, menu]) => setDropdown(button, menu, false));
-
-  closeDropdowns(); // aria-expanded の初期値を入れる
+  const closeDropdowns = () => dropdowns.forEach(([, menu]) => menu?.classList.remove('dropdown-visible'));
 
   dropdowns.forEach(([button, menu], i) => {
-    if (!button || !menu) return;
-    button.addEventListener('click', () => {
-      const [otherButton, otherMenu] = dropdowns[1 - i];
-      setDropdown(otherButton, otherMenu, false);
-      setDropdown(button, menu, !menu.classList.contains('dropdown-visible'));
+    button?.addEventListener('click', () => {
+      dropdowns[1 - i][1]?.classList.remove('dropdown-visible');
+      menu?.classList.toggle('dropdown-visible');
     });
   });
 
@@ -193,29 +160,17 @@ function debounce(func, wait) {
     if (!dropdowns.flat().some((el) => el?.contains(e.target))) closeDropdowns();
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDropdowns();
-  });
-
   let lastScrollTop = 0;
   let showHeaderTimer;
   let ticking = false;
   const scrollThreshold = window.innerHeight * 0.03;
 
-  // 検索欄などドロップダウン内にフォーカスがある間は true
-  const isTyping = () => dropdowns.some(([, menu]) => menu?.contains(document.activeElement));
-
   function onScrollFrame() {
     ticking = false;
-    const current = window.scrollY;
-    const typing = isTyping();
+    const current = window.pageYOffset || document.documentElement.scrollTop;
 
     if (header) {
-      if (typing) {
-        clearTimeout(showHeaderTimer);
-        header.classList.remove('header-move-up');
-        header.classList.add('header-move-down');
-      } else if (current > lastScrollTop && current > scrollThreshold) {
+      if (current > lastScrollTop && current > scrollThreshold) {
         clearTimeout(showHeaderTimer);
         header.classList.remove('header-move-down');
         header.classList.add('header-move-up');
@@ -228,8 +183,7 @@ function debounce(func, wait) {
       }
     }
 
-    // 入力中は閉じない (モバイルでキーボード表示時のスクロール対策)
-    if (!typing) closeDropdowns();
+    closeDropdowns();
     backToTop?.classList.toggle('d-none', current < BACK_TO_TOP_THRESHOLD);
     lastScrollTop = Math.max(current, 0);
   }
@@ -251,12 +205,8 @@ function debounce(func, wait) {
   });
 
   const dmcaLink = document.getElementById('dmcaLink');
-  if (dmcaLink) {
-    const url = new URL(dmcaLink.href, location.href);
-    if (!url.searchParams.has('refurl')) {
-      url.searchParams.set('refurl', location.href);
-      dmcaLink.href = url.href;
-    }
+  if (dmcaLink && !dmcaLink.href.includes('refurl')) {
+    dmcaLink.href += `${dmcaLink.href.includes('?') ? '&' : '?'}refurl=${document.location}`;
   }
 
   document.querySelectorAll('.toggle-dark-mode-btn').forEach((button) => {
@@ -278,25 +228,10 @@ function debounce(func, wait) {
 
   /* ---------- Blogger フィード ---------- */
 
-  // 同じ URL は 1 回だけ取得する (失敗したらキャッシュから外す)
-  const feedCache = new Map();
-
-  function fetchFeed(labelPath, params) {
-    const url = `/feeds/posts/summary/${labelPath}?${params}&alt=json`;
-    if (!feedCache.has(url)) {
-      const request = fetch(url)
-        .then((res) => {
-          if (!res.ok) throw new Error(`feed request failed: ${res.status}`);
-          return res.json();
-        })
-        .then((json) => json.feed)
-        .catch((err) => {
-          feedCache.delete(url);
-          throw err;
-        });
-      feedCache.set(url, request);
-    }
-    return feedCache.get(url);
+  async function fetchFeed(labelPath, params) {
+    const res = await fetch(`/feeds/posts/summary/${labelPath}?${params}&alt=json`);
+    if (!res.ok) throw new Error(`feed request failed: ${res.status}`);
+    return (await res.json()).feed;
   }
 
   const showElement = (el) => el.classList.remove('visually-hidden');
@@ -322,58 +257,45 @@ function debounce(func, wait) {
     const label = encodeURIComponent(container.dataset.label || '');
     const labelPath = label ? `-/${label}/` : '';
     const searchPath = label ? `/search/label/${label}` : '/search';
-    const currentPage = Number(new URLSearchParams(location.search).get('page')) || 1;
 
-    // updated-max に渡す日時 (ミリ秒を除き、+ をエスケープ)
-    const toTimestamp = (entry) => {
-      const published = entry.published.$t;
-      return (published.slice(0, 19) + published.slice(23)).replace('+', '%2B');
-    };
+    const query = new URLSearchParams(location.search);
+    const pageSize = Number(query.get('max-results')) || postsPerPage;
+    const currentPage = Number(query.get('page')) || 1;
 
-    // page ページ目の URL。entry には「直前のページの最後の記事」を渡す
-    const pageHref = (page, entry) =>
-      `${searchPath}?updated-max=${toTimestamp(entry)}&max-results=${postsPerPage}&page=${page}`;
-
-    async function prevHref() {
-      const page = currentPage - 1;
-      if (page === 1) return label ? `${searchPath}?max-results=${postsPerPage}&page=1` : '/';
+    async function goToPage(page) {
+      if (page === 1) {
+        location.href = label ? `${searchPath}?max-results=${postsPerPage}&page=1` : '/';
+        return;
+      }
       const feed = await fetchFeed(labelPath, `start-index=${(page - 1) * postsPerPage}&max-results=1`);
-      return pageHref(page, feed.entry[0]);
+      const published = feed.entry[0].published.$t;
+      const timestamp = (published.slice(0, 19) + published.slice(23)).replace('+', '%2B');
+      location.href = `${searchPath}?updated-max=${timestamp}&max-results=${pageSize}&page=${page}`;
     }
 
-    // 2 件取得して、2 件目があれば次のページが存在する
-    async function nextHref() {
-      const feed = await fetchFeed(labelPath, `start-index=${currentPage * postsPerPage}&max-results=2`);
-      const [last, following] = feed.entry || [];
-      return following ? pageHref(currentPage + 1, last) : null;
+    function createButton(text, page) {
+      const button = document.createElement('button');
+      button.className = 'round-button';
+      button.textContent = text;
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        goToPage(page).catch((err) => console.warn('[pagination]', err));
+      });
+      return button;
     }
 
-    const safe = (promise) => promise.catch((err) => {
-      console.warn('[pagination]', err);
-      return null;
-    });
+    const feed = await fetchFeed(labelPath, 'max-results=1');
+    const totalResults = parseInt(feed.openSearch$totalResults.$t, 10);
+    if (postsPerPage >= totalResults) return;
 
-    const [prev, next] = await Promise.all([
-      currentPage > 1 ? safe(prevHref()) : null,
-      safe(nextHref()),
-    ]);
-    if (!prev && !next) return;
+    const totalPages = Math.ceil(totalResults / pageSize);
+    const buttons = document.createElement('div');
+    buttons.className = 'button-container';
+    if (currentPage > 1) buttons.appendChild(createButton('Prev Page', currentPage - 1));
+    if (currentPage < totalPages) buttons.appendChild(createButton('Next Page', currentPage + 1));
 
-    function createLink(text, href, rel) {
-      const a = document.createElement('a');
-      a.className = 'round-button';
-      a.href = href;
-      a.rel = rel;
-      a.textContent = text;
-      return a;
-    }
-
-    const nav = document.createElement('div');
-    nav.className = 'button-container';
-    if (prev) nav.appendChild(createLink('Prev Page', prev, 'prev'));
-    if (next) nav.appendChild(createLink('Next Page', next, 'next'));
-
-    container.replaceChildren(nav);
+    container.innerHTML = '';
+    container.appendChild(buttons);
     showElement(container);
   }
 
@@ -419,7 +341,7 @@ function debounce(func, wait) {
 
   const TEMPLATES = {
     related_inline_temp: ({ title, posts }) => {
-      const heading = title ? `<div><span>${escapeHtml(title)}</span></div>` : '';
+      const heading = title ? `<div><span>${title}</span></div>` : '';
       const items = posts
         .map((p) => `<li class='inline-related-list'><a href='${escapeHtml(p.url)}'>${escapeHtml(p.title)}</a></li>`)
         .join('');
@@ -427,7 +349,7 @@ function debounce(func, wait) {
     },
 
     sidebar_temp: ({ title, posts }) => {
-      const heading = title ? `<div class='widget-title'><span class='item-title-text'>${escapeHtml(title)}</span></div>` : '';
+      const heading = title ? `<div class='widget-title'><span class='item-title-text'>${title}</span></div>` : '';
       const items = posts
         .map((p) => {
           const url = escapeHtml(p.url);
@@ -436,7 +358,7 @@ function debounce(func, wait) {
             ? `<div class='item-thumbnail'><img alt='${name}' class='thumbnail-img' loading='lazy' src='${escapeHtml(p.img)}'/></div>`
             : '';
           return `<div class='item-post'><a class='item-post-link' href='${url}'>${thumb}` +
-            `<div class='item-content'><h3 class='item-title' itemprop='headline'><span>${name}</span></h3></div></a></div>`;
+            `<div class='item-content'><h3 class='item-title' itemprop='headline'><span href='${url}'>${name}</span></h3></div></a></div>`;
         })
         .join('');
       return `${heading}<div class='item-post-base'>${items}</div>`;
@@ -461,7 +383,7 @@ function debounce(func, wait) {
     if (!template) return;
 
     const limit = Number(items);
-    const labelPath = buildLabelPath(container.dataset.label || container.textContent);
+    const labelPath = buildLabelPath(container.dataset.label || container.innerHTML);
 
     const feed = await fetchFeed(labelPath, `max-results=${noItem ? limit + 1 : limit}`);
     const posts = (feed.entry || [])
@@ -470,8 +392,7 @@ function debounce(func, wait) {
       .slice(0, limit);
     if (!posts.length) return;
 
-    const shuffleCount = Number(shuffle);
-    const finalPosts = shuffleCount > 0 ? shuffled(posts).slice(0, shuffleCount) : posts;
+    const finalPosts = shuffle ? shuffled(posts).slice(0, Number(shuffle)) : posts;
     container.innerHTML = template({ title, posts: finalPosts }).trim();
     showElement(container);
     releaseLazyMedia(container);
@@ -493,23 +414,37 @@ function debounce(func, wait) {
     if (excluded !== null) inline.setAttribute('data-no-item', excluded);
   }
 
-  // #ads-post の中身 (関連記事リンクの枠) を本文末尾へ移動する
-  function moveInlineRelatedToEnd() {
-    const container = document.getElementById('ads-post');
-    if (container && postBody) postBody.append(...container.children);
+  // #ads-post の広告を本文に等間隔で挿入 (先頭は最初の区切りの前、最後は本文末尾)
+  function insertInArticleAds() {
+    const adsContainer = document.getElementById('ads-post');
+    if (!adsContainer || !postBody) return;
+
+    const ads = Array.from(adsContainer.children);
+    if (!ads.length) return;
+
+    const anchors = Array.from(postBody.querySelectorAll(`${AD_ANCHOR},${AD_IGNORE}`)).filter((el) => {
+      const ignored = el.closest(AD_IGNORE);
+      return !ignored || el === ignored;
+    });
+    const interval = Math.max(1, Math.round(anchors.length / ads.length));
+
+    ads.forEach((ad, i) => {
+      if (i === ads.length - 1) postBody.appendChild(ad);
+      else if (i === 0) anchors[0]?.before(ad);
+      else anchors[interval * i]?.after(ad);
+    });
   }
 
   /* ---------- 実行 ---------- */
 
   Defer(() => {
-    if (postBody) {
-      moveInlineRelatedToEnd(); // 中身を読み込む前に移動しておく
-      copyRelatedPostsToInline();
-    }
+    if (postBody) copyRelatedPostsToInline();
 
     document.querySelectorAll('.custom-posts').forEach((container, i) => {
       Defer(() => loadCustomPosts(container).catch((err) => console.warn('[custom-posts]', err)), i * 100);
     });
+
+    insertInArticleAds();
   }, 100);
 
   Defer(() => {

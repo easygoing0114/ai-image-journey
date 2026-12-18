@@ -1,0 +1,138 @@
+/*
+ * mermaid.css  (Mermaid v13 / flowchart + gantt / .dark-mode 対応)
+ *
+ * v13 は SVG 内に <style> を出力せず、配色を CSS カスタムプロパティ
+ * (--mermaid-*) と塗り・線の属性だけで表現する。ラベルも foreignObject ではなく <text>。
+ * そのため v12 用に書いていた「クラス名ごとの塗り分けルール」は不要になり、
+ * ここでは --mermaid-* を上書きして v12 風の配色を再現するだけにしている。
+ * 要素に fill / stroke を直接指定するルールを書くと、classDef や style で
+ * 指定した色（属性として出力される）を CSS が上書きしてしまうので書かない。
+ *
+ * - ライトは .mmd、ダークは .dark-mode .mmd。切替に再描画は不要。
+ * - フォントはサイト共通の --font-system-ui。表示サイズは --mermaid-fontSize。
+ *   レイアウト（ノード幅など）は描画時の themeVariables.fontSize で計算されるため、
+ *   mermaid-run.js の fontSize と必ず同じ値にすること。
+ * - flowchart / gantt 以外の図は対応していない。
+ */
+
+/* ========== グローバル ========== */
+
+.mermaid-chart {
+  margin: 0 auto;
+  visibility: visible;
+}
+
+.mermaid-block {
+  display: grid;
+  grid-template-columns: 100%;
+  padding: 0;
+  background-color: transparent;
+}
+
+.mermaid {
+  display: block;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0;
+  background-color: transparent;
+}
+
+/* v13 は <svg> 自身に class="mermaid" を付ける */
+svg.mermaid,
+.mermaid svg {
+  width: 100%;
+  height: auto;
+}
+
+/* ========== 変数（ライト） ========== */
+
+.mmd {
+  --mermaid-fontFamily: var(--font-system-ui);
+  --mermaid-fontSize: 16px; /* mermaid-run.js の themeVariables.fontSize と揃える */
+
+  --mermaid-textColor: #333;
+  --mermaid-titleColor: #333;
+  --mermaid-lineColor: #333;
+
+  /* flowchart: ノード */
+  --mermaid-mainBkg: #ececff;
+  --mermaid-nodeBorder: #9370db;
+  --mermaid-nodeTextColor: #333;
+  --mermaid-strokeWidth: 1px;
+  --mermaid-dropShadow: none;
+
+  /* flowchart: サブグラフ・エッジラベル */
+  --mermaid-clusterBkg: #ffffde;
+  --mermaid-clusterBorder: #aaaa33;
+  --mermaid-clusterStrokeWidth: 1px;
+  --mermaid-flowchartEdgeLabelBackground: #e8e8e8;
+  --mermaid-flowchartEdgeLabelColor: #333;
+
+  /* gantt */
+  --mermaid-sectionBkgColor: rgba(102, 102, 255, 0.49);
+  --mermaid-sectionBkgColor2: #fff400;
+  --mermaid-altSectionBkgColor: #fff;
+  --mermaid-excludeBkgColor: #eee;
+  --mermaid-gridColor: #d3d3d3;
+  --mermaid-todayLineColor: #f00;
+  --mermaid-vertLineColor: #333;
+  --mermaid-taskBkgColor: #8a90dd;
+  --mermaid-taskBorderColor: #534fbc;
+  --mermaid-taskTextColor: #fff;
+  --mermaid-taskTextDarkColor: #000;    /* バー内（active / done）の文字 */
+  --mermaid-taskTextOutsideColor: #000; /* バー外の文字 */
+  --mermaid-activeTaskBkgColor: #bfc7ff;
+  --mermaid-activeTaskBorderColor: #534fbc;
+  --mermaid-doneTaskBkgColor: #d3d3d3;
+  --mermaid-doneTaskBorderColor: #808080;
+  --mermaid-critBkgColor: #f00;
+  --mermaid-critBorderColor: #f88;
+}
+
+/* ========== 変数（ダーク） ========== */
+
+.dark-mode .mmd {
+  --mermaid-textColor: #e4e6eb;
+  --mermaid-titleColor: #f1f2f5;
+  --mermaid-lineColor: #c9cdd6;
+
+  --mermaid-mainBkg: #2a2d3a;
+  --mermaid-nodeBorder: #7aa2d6;
+  --mermaid-nodeTextColor: #e4e6eb;
+
+  --mermaid-clusterBkg: #34384a;
+  --mermaid-clusterBorder: #5c6482;
+  --mermaid-flowchartEdgeLabelBackground: #3a3e50;
+  --mermaid-flowchartEdgeLabelColor: #e4e6eb;
+
+  --mermaid-sectionBkgColor: #7aa2d6;
+  --mermaid-sectionBkgColor2: #e5c100;
+  --mermaid-altSectionBkgColor: #fff;
+  --mermaid-excludeBkgColor: #2b2e3b;
+  --mermaid-gridColor: #4a4f63;
+  --mermaid-todayLineColor: #ff6b6b;
+  --mermaid-vertLineColor: #c9cdd6;
+  --mermaid-taskBkgColor: #4b5fb8;
+  --mermaid-taskBorderColor: #8ea0ee;
+  --mermaid-taskTextColor: #fff;
+  --mermaid-taskTextDarkColor: #111;
+  --mermaid-taskTextOutsideColor: #e4e6eb;
+  --mermaid-activeTaskBkgColor: #9fb0f5;
+  --mermaid-activeTaskBorderColor: #c3cdfa;
+  --mermaid-doneTaskBkgColor: #9aa0ad;
+  --mermaid-doneTaskBorderColor: #c5c9d2;
+  --mermaid-critBkgColor: #d64545;
+  --mermaid-critBorderColor: #ff9a9a;
+}
+
+/* ========== v12 の見た目に寄せる微調整 ========== */
+
+/* エッジは 2px（ノード枠は --mermaid-strokeWidth の 1px）。太線 ==> は属性で 3.5px が付く */
+.mmd .edgePaths { stroke-width: 2px; }
+
+/* エッジラベル: 枠なし・半透明の背景（v12 相当）。v13 既定は角丸 + 枠線 */
+.mmd .edgeLabel rect {
+  stroke: none;
+  opacity: 0.5;
+}

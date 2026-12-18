@@ -1,12 +1,12 @@
 (() => {
   'use strict';
 
-  const MERMAID_URL = 'https://ai-image-journey.pages.dev/js/mermaid/mermaid.esm.min.mjs';
+  const MERMAID_URL = 'https://ai-image-journey.pages.dev/js/mermaid-v13-module.js';
   const SELECTOR = '.language-mermaid';
   const MIN_WIDTH = 560;
   const RESIZE_DELAY = 100;
-  const FALLBACK_FONT =
-    "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', \"Segoe UI\", \"Liberation Sans\", \"Hiragino Sans\", \"BIZ UDGothic\", system-ui, sans-serif";
+  // レイアウト計算用のフォントサイズ。mermaid.css の --mermaid-fontSize と同じ値にする。
+  const FONT_SIZE = '16px';
 
   const today = new Date().toISOString().split('T')[0];
 
@@ -24,7 +24,7 @@
   });
 
   const items = []; // { node, code, isGantt, width, rendered }
-  let mermaid, fontFamily = FALLBACK_FONT;
+  let mermaid;
   let rendering = false, pending = false, timer;
 
   const getWidth = (node) => {
@@ -38,11 +38,12 @@
     node.removeAttribute('data-processed');
     node.textContent = item.code;
 
+    // フォントは mermaid.css の --mermaid-fontFamily で指定する（ここでは渡さない）。
     mermaid.initialize({
       startOnLoad: false,
-      theme: 'default',
+      theme: 'classic', // v12 相当の配色・ジオメトリ（v13 の default は新デザイン）
       securityLevel: 'strict',
-      fontFamily,
+      themeVariables: { fontSize: FONT_SIZE },
       gantt: { useWidth: width, useMaxWidth: true },
     });
 
@@ -51,19 +52,14 @@
         nodes: [node],
         suppressErrors: true,
         postRenderCallback: (id) => {
-          const svg = document.getElementById(id);
-          if (!svg) return;
-          svg.classList.add('mmd');
-          svg.querySelectorAll('style').forEach((s) => s.remove());
+          // v13 は <style> を出力しないので、除去は不要。
+          document.getElementById(id)?.classList.add('mmd');
         },
       });
     } finally {
       node.style.minHeight = '';
       item.width = width;
       item.rendered = true;
-      document
-        .querySelectorAll('body > [id^="dmermaid-"], body > [id^="imermaid-"]')
-        .forEach((el) => el.remove());
     }
   }
 
@@ -102,9 +98,6 @@
     });
 
     ({ default: mermaid } = await import(MERMAID_URL));
-    fontFamily =
-      getComputedStyle(document.documentElement).getPropertyValue('--font-system-ui').trim() ||
-      FALLBACK_FONT;
 
     await renderAll();
 
