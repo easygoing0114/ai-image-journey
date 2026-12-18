@@ -38,11 +38,11 @@
   background-color: transparent;
 }
 
-/* v13 は <svg> 自身に class="mermaid" を付ける */
 svg.mermaid,
 .mermaid svg {
   width: 100%;
   height: auto;
+  stroke: none;
 }
 
 /* ========== 変数（ライト） ========== */
@@ -128,11 +128,11 @@ svg.mermaid,
 
 /* ========== v12 の見た目に寄せる微調整 ========== */
 
-/* エッジは 2px（ノード枠は --mermaid-strokeWidth の 1px）。太線 ==> は属性で 3.5px が付く */
+/* エッジは 2px（ノード枠は --mermaid-strokeWidth の 1px）。太線 ==> は属性で 3.5px が付く 
 .mmd .edgePaths { stroke-width: 2px; }
 
-/* エッジラベル: 枠なし・半透明の背景（v12 相当）。v13 既定は角丸 + 枠線 */
+/* エッジラベル: 枠なし・半透明の背景（v12 相当）。v13 既定は角丸 + 枠線 
 .mmd .edgeLabel rect {
   stroke: none;
   opacity: 0.5;
-}
+}*/
