@@ -5,7 +5,6 @@
   const SELECTOR = '.language-mermaid';
   const MIN_WIDTH = 560;
   const RESIZE_DELAY = 100;
-  // レイアウト計算用のフォントサイズ。mermaid.css の --mermaid-fontSize と同じ値にする。
   const FONT_SIZE = '16px';
 
   const today = new Date().toISOString().split('T')[0];
@@ -41,7 +40,7 @@
     // フォントは mermaid.css の --mermaid-fontFamily で指定する（ここでは渡さない）。
     mermaid.initialize({
       startOnLoad: false,
-      theme: 'classic', // v12 相当の配色・ジオメトリ（v13 の default は新デザイン）
+      theme: 'default', // v12 相当の配色・ジオメトリ（v13 の default は新デザイン）
       securityLevel: 'strict',
       themeVariables: { fontSize: FONT_SIZE },
       gantt: { useWidth: width, useMaxWidth: true },
