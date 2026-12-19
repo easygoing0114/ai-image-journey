@@ -109,3 +109,12 @@ svg.mermaid,
   --mermaid-critBkgColor: #d64545;
   --mermaid-critBorderColor: #ff9a9a;
 }
+
+/* ========== flowchart: subgraph（cluster）========== */
+/* v13 は subgraph にパレット色を fill/stroke 属性で直書きするため、
+   CSS で上書きして --mermaid-clusterBkg / clusterBorder を効かせる。
+   （CSS ルールは SVG の presentation attribute より優先される） */
+.mmd .clusters > .cluster > rect {
+  fill: var(--mermaid-clusterBkg);
+  stroke: var(--mermaid-clusterBorder);
+}
