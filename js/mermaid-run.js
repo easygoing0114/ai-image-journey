@@ -40,7 +40,7 @@
     // フォントは mermaid.css の --mermaid-fontFamily で指定する（ここでは渡さない）。
     mermaid.initialize({
       startOnLoad: false,
-      theme: 'classic', // v12 相当の配色・ジオメトリ（v13 の default は新デザイン）
+      theme: 'default', // classic は v12 相当の配色・ジオメトリ（v13 の default は新デザイン）
       securityLevel: 'strict',
       themeVariables: { fontSize: FONT_SIZE },
       gantt: { useWidth: width, useMaxWidth: true },
