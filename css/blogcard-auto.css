@@ -44,7 +44,8 @@
 }
 
 .blogcard-title {
-	font-size: var(--font-08);
+	padding: 0;
+	font-size: 0.8em;
 	min-height: 0px;
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
@@ -56,12 +57,13 @@
 	margin: 0;
 	padding: 0;
 	border: 0;
+	font-size: 1em;
 }
  
 .blogcard-description {
 	margin: 0;
 	padding: 0;
-	font-size: var(--font-07);
+	font-size: 0.7em;
 	min-height: 0px;
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
