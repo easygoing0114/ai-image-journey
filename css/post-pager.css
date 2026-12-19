@@ -3,7 +3,6 @@
 	grid-template-columns: 100%;
 	gap: 8vh;
     padding-top: 8vh;
-	font-size: var(--font-085);
 	overflow: visible;
     border-top: 2px solid var(--jt-border-light);
 }
@@ -25,8 +24,8 @@
 	display: grid;
 	grid-template-columns: 100%;
     gap: 1em;
-	box-sizing: border-box;
 	padding: 2em;
+	font-size: 0.85em;
 	border: 1px solid var(--jt-border-light);
     border-radius: var(--radius-04);
 }
@@ -42,7 +41,7 @@
 #post-pager {
 	display: grid;
 	grid-template-columns: 50% 50%;
-	font-size: var(--font-085);
+	font-size: 0.85em;
 	min-height: 1.5em;
 	font-family: var(--user-bizgothic);
     border-top: 1px solid var(--jt-border-light);
