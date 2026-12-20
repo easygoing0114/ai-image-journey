@@ -36,27 +36,3 @@
 #inline-related-article span{
     font-weight: 200;
 }
-
-#post-pager a {
-	display: grid;
-	grid-template-columns: 100%;
-    gap: 0.5em;
-	padding: 1em;
-}
-
-#post-pager svg {
-  vertical-align: middle;
-  display: inline-block;
-  padding-bottom: 0.15em;
-  width: 1em;
-  height: 1em;
-  margin: 0;
-  fill: none;
-  stroke: var(--jt-link-color);
-}
-
-#post-pager a:hover {
-  svg {
-    stroke: var(--jt-link-hover);
-  }
-}
