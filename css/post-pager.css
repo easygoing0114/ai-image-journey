@@ -36,3 +36,46 @@
 #inline-related-article span{
     font-weight: 200;
 }
+
+#post-pager {
+	display: grid;
+	grid-template-columns: 50% 50%;
+	font-size: 0.85em;
+    border-top: 1px solid var(--jt-border-light);
+    border-bottom: 1px solid var(--jt-border-light);
+}
+
+#post-pager a {
+	display: grid;
+	grid-template-columns: 100%;
+    gap: 0.5em;
+	padding: 1em;
+}
+
+.pager-navigation svg {
+  vertical-align: middle;
+  display: inline-block;
+  padding-bottom: 0.15em;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: var(--jt-link-color);
+}
+
+#post-pager a:hover {
+  svg {
+    stroke: var(--jt-link-hover);
+  }
+}
+
+.pager-navigation {
+  font-weight: 200;
+}
+
+.prev-page {
+    border-right: 1px solid var(--jt-border-light);
+}
+
+.next-page {
+    text-align: right;
+}
