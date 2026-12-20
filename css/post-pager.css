@@ -16,7 +16,6 @@
 }
 
 #HTML5 ul {
-	font-family: var(--user-bizgothic);
 	font-weight: normal;
 }
 
@@ -36,16 +35,6 @@
 
 #inline-related-article span{
     font-weight: 200;
-}
-
-#post-pager {
-	display: grid;
-	grid-template-columns: 50% 50%;
-	font-size: 0.85em;
-	min-height: 1.5em;
-	font-family: var(--user-bizgothic);
-    border-top: 1px solid var(--jt-border-light);
-    border-bottom: 1px solid var(--jt-border-light);
 }
 
 #post-pager a {
@@ -70,17 +59,4 @@
   svg {
     stroke: var(--jt-link-hover);
   }
-}
-
-.pager-navigation {
-  font-size: var(--font-08);
-  font-weight: 200;
-}
-
-.prev-page {
-    border-right: 1px solid var(--jt-border-light);
-}
-
-.next-page {
-    text-align: right;
 }
