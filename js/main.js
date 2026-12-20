@@ -25,10 +25,7 @@ if (document.querySelector('#toc')) {
 }
 
 if (document.querySelector('.markdown')) {
-  Defer.js('https://ai-image-journey.pages.dev/js/turndown.min.js', 'turndown', 100);
-  Defer.js('https://ai-image-journey.pages.dev/js/turndown-plugin-gfm.js', 'turndownplugin', 100);
-  Defer.js('https://ai-image-journey.pages.dev/js/marked.min.js', 'marked', 100);
-  Defer.js('https://ai-image-journey.pages.dev/js/marked_index.umd.js', 'markedplugin', 100);
+  Defer.js('https://ai-image-journey.pages.dev/js/markdown-run.js', 'markdown-run', 100);
 }
 
 if (document.querySelector('.chartjs')) {
