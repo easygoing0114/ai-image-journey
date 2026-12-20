@@ -32,12 +32,7 @@ if (document.querySelector('.markdown')) {
 }
 
 if (document.querySelector('.chartjs')) {
-  Defer.js('https://ai-image-journey.pages.dev/js/chartjs_463.min.js', 'chartjs_463', 350, null, true);
   Defer.js('https://ai-image-journey.pages.dev/js/chartjs-run.js', 'chartjs-run', 350, null, true);
-  Defer.js('https://ai-image-journey.pages.dev/js/chartjs-plugin-datalabels.min.js', 'chartjsdatalabelsplugin', 700, null, true);
-  Defer.js('https://ai-image-journey.pages.dev/js/chartjs-adapter-date-fns.bundle.min.js', 'chartjsadapterdatefns', 700, null, true);
-  Defer.js('https://ai-image-journey.pages.dev/js/chartjs_arrow_plugin.js', 'chartjsarrowplugin', 700, null, true);
-  Defer.js('https://ai-image-journey.pages.dev/js/papaprase.js', 'papapease', 700, null, true);
 }
 
 if (document.querySelector('.language-mermaid')) {
