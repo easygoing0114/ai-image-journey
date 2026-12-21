@@ -5,7 +5,7 @@
 Written by Easygoing. Focus areas: local AI image generation models (checkpoints, licenses, color/VAE precision comparisons), ComfyUI workflows and custom nodes (ComfyUI-easygoing-nodes), Linux setup for AI workloads (Pop!_OS), and practical image-editing tooling (inpainting, upscaling, background removal).
 
 ## Recent Articles
-- [Proof or Tracking? How C2PA and SynthID Handle AI-Generated Images](https://www.ai-image-journey.com/2026/12/c2pa-metadata-synthid.html): C2PA and SynthID are helpful signals that AI was used Their absence does not prove AI wasn't used SynthID can also track images after generation Introduction Hi there, I'm Easygoing. Today, I want to 
+- [Proof or Tracking? How C2PA and SynthID Handle AI-Generated Images](https://www.ai-image-journey.com/2026/12/c2pa-metadata-synthid.html): C2PA and SynthID are helpful signals that AI was used Their absence does not prove that AI was not used SynthID can track images even after generation Introduction Hello, this is Easygoing. This time,
 - [MOSS-Image-8steps_clear: A Fast Anime Image Generation Model with Brighter, More Vibrant Skin Tones](https://www.ai-image-journey.com/2026/12/moss-image-8steps-clear.html): MOSS-Image-8steps_clear was created by merging a speed-distillation LoRA and performing additional fine-tuning. Image generation is approximately 5 times faster . Skin tones are rendered brighter. Int
 - [Fast Local Image Editing! Let's Try HiDream-O1-Image_clear_v2.](https://www.ai-image-journey.com/2026/11/hidream-o1-image-clear-v2.html): HiDream-O1-Image uses a simple UiT architecture HiDream-O1-Image_clear_v2 reduces block noise Freely usable MIT license Introduction Hello, this is Easygoing. Today, I'm introducing the HiDream-O1-Ima
 - [PhotoCraft: A Free Open-Source Photoshop Alternative Built for AI](https://www.ai-image-journey.com/2026/11/artcraft-photocraft-photoshop.html): ArtCraft is a startup that provides AI services PhotoCraft’s UI closely resembles Photoshop Adobe applications rewrite OS system files Introduction Hello, this is Easygoing. Today, I’d like to introdu
@@ -159,4 +159,4 @@ Written by Easygoing. Focus areas: local AI image generation models (checkpoints
 - [Privacy Policy](https://www.ai-image-journey.com/p/privacy-policy.html)
 - [Links / Portfolio](https://www.ai-image-journey.com/p/links.html)
 
-<!-- Generated automatically on 2026-12-20 20:53 UTC -->
+<!-- Generated automatically on 2026-12-21 23:53 UTC -->
