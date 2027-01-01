@@ -17,9 +17,6 @@
 .blogcard-auto {
   text-align: center;
 }
-.list-item-link {
-  height: 18vh;
-}
 .list-item-card {
   grid-template-columns: auto;
 }
