@@ -6,7 +6,7 @@
 #HTML3,
 #toc,
 #toppage-more-posts,
-iframe,
+#PopularPosts1,
 .mermaid-chart,
 .chartjs-container {
   display: none;
@@ -18,5 +18,5 @@ iframe,
   grid-template-columns: auto;
 }
 .table-responsive {
-  overflow-x: scroll;
+  overflow-x: auto;
 }
