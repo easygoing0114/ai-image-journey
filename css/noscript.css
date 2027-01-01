@@ -1,0 +1,22 @@
+@import "https://ai-image-journey.pages.dev/css/post-pager.css";
+
+.toggle-dark-mode-btn,
+.lazyload,
+#dark-search-menu-icon-container,
+#HTML3,
+#toc,
+#toppage-more-posts,
+iframe,
+.mermaid-chart,
+.chartjs-container {
+  display: none;
+}
+.blogcard-auto {
+  text-align: center;
+}
+.list-item-card {
+  grid-template-columns: auto;
+}
+.table-responsive {
+  overflow-x: scroll;
+}
