@@ -8,6 +8,7 @@
 #toppage-more-posts,
 #PopularPosts1,
 #sidebar-sticky-dark-button,
+.list-item-thumbnail,
 .mermaid-chart,
 .chartjs-container {
   display: none;
@@ -15,8 +16,17 @@
 .blogcard-auto {
   text-align: center;
 }
+.list-item-link {
+  height: 18vh;
+}
 .list-item-card {
   grid-template-columns: auto;
+}
+.list-item-content {
+  padding: 0 5%;
+}
+.list-item-link:nth-child(even) .list-item-content {
+  padding: 0 5%;
 }
 .table-responsive {
   overflow-x: auto;
